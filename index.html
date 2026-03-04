@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOP with C++ - Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #1a2b5e, #0f172a);
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+}
+
+.card {
+    transition: 0.3s;
+}
+.card:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+.progress-bar {
+    height: 6px;
+    background: #f0a500;
+}
+</style>
+</head>
+<body>
+
+<div class="container mx-auto p-10">
+
+<h1 class="text-5xl font-bold mb-2">Object-Oriented Programming with C++</h1>
+<p class="text-gray-300 mb-10">15-Day Intensive Course Dashboard</p>
+
+<!-- Progress Overview -->
+<div class="mb-10">
+<h2 class="text-2xl mb-4">Overall Progress</h2>
+<div class="w-full bg-gray-700 rounded">
+<div id="overallProgress" class="progress-bar rounded"></div>
+</div>
+<p id="progressText" class="mt-2 text-gray-300"></p>
+</div>
+
+<!-- Days Container -->
+<div id="daysContainer" class="grid grid-cols-5 gap-6"></div>
+
+</div>
+
+<script>
+const totalDays = 15;
+const totalSlidesPerDay = 23; // adjust if needed
+const daysContainer = document.getElementById("daysContainer");
+
+// Generate Days Automatically
+for (let day = 1; day <= totalDays; day++) {
+
+    let progress = localStorage.getItem("day" + day + "_progress") || 0;
+    let percentage = Math.round((progress / totalSlidesPerDay) * 100);
+
+    let card = document.createElement("div");
+    card.className = "card bg-white text-black rounded-xl p-6 shadow-xl cursor-pointer";
+
+    card.innerHTML = `
+        <h3 class="text-xl font-bold mb-2">Day ${day}</h3>
+        <div class="w-full bg-gray-300 rounded mb-2">
+            <div style="width:${percentage}%; background:#1a2b5e; height:6px;" class="rounded"></div>
+        </div>
+        <p class="text-sm text-gray-600">${percentage}% completed</p>
+    `;
+
+    card.onclick = () => {
+        window.location.href = "day" + day + "/1.html";
+    };
+
+    daysContainer.appendChild(card);
+}
+
+// Overall Progress
+let totalCompleted = 0;
+for (let d = 1; d <= totalDays; d++) {
+    totalCompleted += parseInt(localStorage.getItem("day" + d + "_progress") || 0);
+}
+
+let overallPercentage = Math.round((totalCompleted / (totalDays * totalSlidesPerDay)) * 100);
+
+document.getElementById("overallProgress").style.width = overallPercentage + "%";
+document.getElementById("progressText").innerText = overallPercentage + "% Completed";
+</script>
+
+</body>
+</html>
